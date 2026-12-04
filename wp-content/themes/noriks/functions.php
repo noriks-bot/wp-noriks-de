@@ -22,6 +22,7 @@ include(get_template_directory() . '/functions/cpts.php');
 include(get_template_directory() . '/functions/options.php');
 include(get_template_directory() . '/functions/single_product_mods.php');
 include(get_template_directory() . '/functions/discounts.php');
+include(get_template_directory() . '/functions/abandoned-carts.php'); // callboss: opusceni vozicki (GET) + ciscenje (POST)
 
 function noriks_term_group( $group ) {
     $groups = array(
@@ -82,27 +83,6 @@ function auto_apply_coupon_from_url() {
         }
     }
 }
-
-
-
-
-
-// In functions.php oder als mu-plugin hinzufuegen
-
-
-/**
-* Note: This file may contain artifacts of previous malicious infection.
-* However, the dangerous code has been removed, and the file is now safe to use.
-*/
-
-
-
-
-
-/**
-* Note: This file may contain artifacts of previous malicious infection.
-* However, the dangerous code has been removed, and the file is now safe to use.
-*/
 
 
 
