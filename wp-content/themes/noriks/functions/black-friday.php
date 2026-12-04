@@ -10,6 +10,9 @@
  *   /black-friday-tees/    enojne majice, vsaka barva svoj izdelek, ena cena za kos + SlabProof (limeta)
  *   /cyber-monday/         Cyber Monday: ostali (novi) izdelki            (cian)
  *   /cyber-monday-basics/  Cyber Monday: majice in bokserice              (vijola)
+ *   /black-friday-combo/   3x KOMPSFIT (po barvah) + 3 enojne majice, ena cena za kos (limeta)
+ *   /cyber-monday-combo/   isto za Cyber Monday                          (cian)
+ *   /christmas…/ in /xmas…/  bozicne kopije vseh BF in CM strani (3. 12. 2026), glej noriks_bf_bozic()
  *
  * Po vzoru fitocanin.com/pages/black-friday-2026: temen hero, tekoci trak, kartice
  * z redno ceno, BF popustom in koncno ceno. Cen NE spreminjamo — stran prikaze
@@ -26,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 const NORIKS_BF_NAJVEC = 30;   // najvec kartic v enem razdelku
 
-/** Pristajalne strani: slug => (naslov strani, tip vsebine, slog, dogodek bf = Black Friday / cm = Cyber Monday). */
+/** Pristajalne strani: slug => (naslov strani, tip vsebine, slog, dogodek bf = Black Friday / cm = Cyber Monday / bo = bozicna akcija). */
 function noriks_bf_strani() {
     return array(
         'black-friday'        => array( 'naslov' => 'Black Friday',        'tip' => 'vse',       'slog' => 'oranzna', 'dogodek' => 'bf' ),
@@ -37,6 +40,21 @@ function noriks_bf_strani() {
         'black-friday-tees'   => array( 'naslov' => 'Black Friday Tees',   'tip' => 'enojne',    'slog' => 'limeta',  'dogodek' => 'bf' ),
         'cyber-monday'        => array( 'naslov' => 'Cyber Monday',        'tip' => 'novi',      'slog' => 'cian',    'dogodek' => 'cm' ),
         'cyber-monday-basics' => array( 'naslov' => 'Cyber Monday Basics', 'tip' => 'oblacila',  'slog' => 'vijola',  'dogodek' => 'cm' ),
+        // 24. 11. 2026: 3x KOMPSFIT (bela, siva, crna) + 3 enojne majice (bela, siva, modra), vse po ceni za kos strani tees
+        'black-friday-combo'  => array( 'naslov' => 'Black Friday Combo',  'tip' => 'kombo',     'slog' => 'limeta',  'dogodek' => 'bf' ),
+        'cyber-monday-combo'  => array( 'naslov' => 'Cyber Monday Combo',  'tip' => 'kombo',     'slog' => 'cian',    'dogodek' => 'cm' ),
+        // Bozicne strani (3. 12. 2026): kopije BF in CM strani — ista ponudba, cene in kosarica, drugi napisi in videz (dogodek bo).
+        // christmas* = kopije black-friday*, xmas* = kopije cyber-monday*.
+        'christmas'         => array( 'naslov' => 'Weihnachtsangebote', 'tip' => 'vse', 'slog' => 'jelka', 'dogodek' => 'bo' ),
+        'christmas-basics'  => array( 'naslov' => 'Weihnachtsangebote Basics', 'tip' => 'basics', 'slog' => 'bordo', 'dogodek' => 'bo' ),
+        'christmas-shirts'  => array( 'naslov' => 'Weihnachtsangebote Shirts', 'tip' => 'majice', 'slog' => 'noc', 'dogodek' => 'bo' ),
+        'christmas-boxers'  => array( 'naslov' => 'Weihnachtsangebote Boxers', 'tip' => 'bokserice', 'slog' => 'sneg', 'dogodek' => 'bo' ),
+        'christmas-top9'    => array( 'naslov' => 'Weihnachtsangebote Top 9', 'tip' => 'top9', 'slog' => 'bordo', 'dogodek' => 'bo' ),
+        'christmas-tees'    => array( 'naslov' => 'Weihnachtsangebote Tees', 'tip' => 'enojne', 'slog' => 'jelka', 'dogodek' => 'bo' ),
+        'christmas-combo'   => array( 'naslov' => 'Weihnachtsangebote Combo', 'tip' => 'kombo', 'slog' => 'noc', 'dogodek' => 'bo' ),
+        'xmas'              => array( 'naslov' => 'Weihnachtsangebote', 'tip' => 'novi', 'slog' => 'sneg', 'dogodek' => 'bo' ),
+        'xmas-basics'       => array( 'naslov' => 'Weihnachtsangebote Basics', 'tip' => 'oblacila', 'slog' => 'jelka', 'dogodek' => 'bo' ),
+        'xmas-combo'        => array( 'naslov' => 'Weihnachtsangebote Combo', 'tip' => 'kombo', 'slog' => 'bordo', 'dogodek' => 'bo' ),
     );
 }
 
@@ -68,10 +86,10 @@ function noriks_bf_l() {
         'gumb'       => 'JETZT BESTELLEN',
         'd_free'     => 'Kostenloser Versand',
         'd_nad'      => 'Kostenloser Versand ab {D}',
-        'sub2'       => 'T-Shirts, Boxershorts und Arbeitssocken zu Aktionspreisen – an einem Ort.',
-        'b_k'        => 'BLACK FRIDAY · T-SHIRTS UND BOXERSHORTS',
-        'b_a'        => 'T-SHIRTS UND',
-        'b_b'        => 'BOXERSHORTS',
+        'sub2'       => 'T-Shirts zu Aktionspreisen – an einem Ort.',
+        'b_k'        => 'BLACK FRIDAY · T-SHIRTS',
+        'b_a'        => 'T-SHIRTS',
+        'b_b'        => 'IM ANGEBOT',
         'dodaj'      => 'IN DEN WARENKORB',
         'poglej'     => 'Produkt ansehen',
         'dodajam'    => 'WIRD HINZUGEFÜGT…',
@@ -88,9 +106,33 @@ function noriks_bf_l() {
         'vec'        => 'Mehr ansehen',
         'zapri'      => 'Schließen',
         'nalagam'    => 'Wird geladen…',
-        'sub_ob'     => 'T-Shirts und Boxershorts zu Aktionspreisen – an einem Ort.',
+        'sub_ob'     => 'T-Shirts zu Aktionspreisen – an einem Ort.',
         'sub_kos'    => 'Alle T-Shirts für {C} pro Stück – Farben und Größen frei kombinieren.',
         'kos_b'      => 'FÜR JE {C}',
+    );
+}
+
+/**
+ * Bozicna besedila tega trga (strani z dogodkom bo) — prekrijejo istoimenska besedila iz noriks_bf_l().
+ * o1/o2 = besedi v okvirju, ime = nadnaslovi in trak. {P} = najvecji popust.
+ */
+function noriks_bf_bozic() {
+    return array(
+        'o1'         => 'WEIHNACHTS',
+        'o2'         => 'ANGEBOTE',
+        'ime'        => 'WEIHNACHTSANGEBOTE',
+        'h1'         => 'WEIHNACHTSGESCHENKE BIS ZU {P} GÜNSTIGER!',
+        'sub'        => 'Unsere meistverkauften Produkte zu Weihnachtspreisen – machen Sie Ihren Liebsten eine Freude.',
+        'gumb_hero'  => 'GESCHENKE ANSEHEN',
+        'trak_p'     => 'BIS ZU {P} GÜNSTIGER',
+        'sek_a'      => 'DIE SCHÖNSTEN GESCHENKE',
+        'sek_b'      => 'FÜR IHRE LIEBSTEN',
+        'popust'     => 'Rabatt:',
+        'sub2'       => 'T-Shirts zu Weihnachtspreisen – an einem Ort.',
+        'sub_maj'    => 'T-Shirts zu Weihnachtspreisen – Größe wählen und bestellen.',
+        'sub_box'    => 'Boxershorts zu Weihnachtspreisen – Größe wählen und bestellen.',
+        'sub_top'    => 'Unsere meistverkauften Produkte zu Weihnachtspreisen.',
+        'sub_ob'     => 'T-Shirts zu Weihnachtspreisen – an einem Ort.',
     );
 }
 
@@ -189,8 +231,12 @@ function noriks_bf_cena_kolicina( $enota, $n ) {
 
 /** Cena za kos na strani enojnih majic (/black-friday-tees/), v valuti trga. */
 function noriks_bf_kos_cena() {
-    return (float) apply_filters( 'noriks_bf_kos_cena', 5.99 );
+    return (float) apply_filters( 'noriks_bf_kos_cena', 6.99 );
 }
+
+const NORIKS_BF_KOMBO_FIT = 'NORIKS-KOMPSFIT';
+const NORIKS_BF_KOMBO_NAJVEC = 10;
+const NORIKS_BF_KOMBO_MAJIC = 6;   // enojnih majic na strani kombo   // FIT na strani kombo: 1-10 kosov
 
 /** Ali je izdelek enojna majica (vsaka barva svoj izdelek: NORIKS-ONE-BLACK, -WHITE ...). */
 function noriks_bf_je_enojna( $p ) {
@@ -203,8 +249,12 @@ function noriks_bf_je_enojna( $p ) {
  */
 function noriks_bf_fiksna_cena( $slug, $product_id ) {
     $strani = noriks_bf_strani();
-    if ( ! isset( $strani[ $slug ] ) || $strani[ $slug ]['tip'] !== 'enojne' ) { return 0.0; }
-    return noriks_bf_je_enojna( wc_get_product( $product_id ) ) ? noriks_bf_kos_cena() : 0.0;
+    if ( ! isset( $strani[ $slug ] ) || ! in_array( $strani[ $slug ]['tip'], array( 'enojne', 'kombo' ), true ) ) { return 0.0; }
+    $p = wc_get_product( $product_id );
+    if ( noriks_bf_je_enojna( $p ) ) { return noriks_bf_kos_cena(); }
+    // stran kombo: tudi KOMPSFIT po isti ceni za kos (paket 3 kosov = 3 x cena za kos)
+    if ( $strani[ $slug ]['tip'] === 'kombo' && $p && strtoupper( (string) $p->get_sku() ) === NORIKS_BF_KOMBO_FIT ) { return noriks_bf_kos_cena(); }
+    return 0.0;
 }
 
 /** Slug pristajalne strani, s katere tece trenutno dodajanje v kosarico ('' = ni s teh strani). */
@@ -220,11 +270,31 @@ function noriks_bf_cart_item_data( $data, $product_id, $variation_id ) {
     $slug = noriks_bf_trenutna_stran();
     if ( $slug === '' ) { return $data; }
     $strani = noriks_bf_strani();
-    $data['_noriks_bf']       = ( isset( $strani[ $slug ]['dogodek'] ) && $strani[ $slug ]['dogodek'] === 'cm' ) ? 'cyber monday' : 'black friday';
+    $dog = isset( $strani[ $slug ]['dogodek'] ) ? $strani[ $slug ]['dogodek'] : 'bf';
+    $data['_noriks_bf']       = $dog === 'bo' ? 'christmas' : ( $dog === 'cm' ? 'cyber monday' : 'black friday' );
     $data['_noriks_bf_stran'] = $slug;
     if ( isset( $data['_orto_bundle_unit_price'] ) ) {
         // izbirnik paketov: vticnik orto-product ceno vrstice bere iz teh dveh polj
-        $nova = noriks_bf_cena( (float) $data['_orto_bundle_unit_price'] );
+        $nova   = noriks_bf_cena( (float) $data['_orto_bundle_unit_price'] );
+        $fiksna = noriks_bf_fiksna_cena( $slug, $product_id );
+        if ( $fiksna > 0 ) {
+            // stran kombo: cena = cena za kos x stevilo kosov izbranega paketa (iz ponudbe izdelka, ne iz brskalnika)
+            $opt = isset( $_POST['bundle_option'] ) ? sanitize_text_field( wp_unslash( $_POST['bundle_option'] ) ) : '';
+            $pon = function_exists( 'gck_get_bundle_offers' ) ? gck_get_bundle_offers( $product_id ) : array();
+            $kos = isset( $pon[ $opt ]['qty'] ) ? max( 1, (int) $pon[ $opt ]['qty'] ) : 0;
+            if ( $kos === 1 && isset( $_POST['pairs'][ $opt ] ) && is_array( $_POST['pairs'][ $opt ] ) ) {
+                // 1-10 kosov iste barve in velikosti: stevilo = poslani kosi, cena = cena za kos x kosi
+                $kos = min( NORIKS_BF_KOMBO_NAJVEC, max( 1, count( $_POST['pairs'][ $opt ] ) ) );
+                if ( $kos > 1 && ! empty( $data['_orto_lines'] ) && is_array( $data['_orto_lines'] ) ) {
+                    $prva = (string) reset( $data['_orto_lines'] );
+                    $data['_orto_lines']       = array_fill( 0, $kos, $prva );
+                    $data['_orto_bundle_pairs'] = $kos;
+                    $data['_orto_offer_title'] = $kos . 'x';
+                    $data['_orto_pairs_json']  = wp_json_encode( array_slice( array_values( (array) $_POST['pairs'][ $opt ] ), 0, $kos ) );
+                }
+            }
+            if ( $kos > 0 ) { $nova = round( $fiksna * $kos, wc_get_price_decimals() ); }
+        }
         $data['_orto_bundle_unit_price'] = $nova;
         $data['_orto_bundle_total']      = $nova;
     } else {
@@ -466,6 +536,14 @@ function noriks_bf_sestava( $sku ) {
 }
 
 /**
+ * 20.11.2026: izdelki, ki na strani izdelka nimajo izbire (seznam $gck_no_attrs v orto-product.php).
+ * Odvecni atributi (npr. velikost bokov pri NeckRelax/ErgoSit) se zato tudi na BF kartici ne prikazejo.
+ */
+function noriks_bf_brez_izbire( $id ) {
+    return has_term( array( 'orto-red', 'orto-pal', 'orto-cloath', 'orto-hyd', 'orto-cloud', 'orto-controlpro', 'orto-bunion', 'orto-fisiorest', 'orto-norikshers', 'orto-noriks-hers', 'orto-ortopedski-jastuk' ), 'product_cat', $id );
+}
+
+/**
  * Podatki za eno kartico ali null, ce izdelek ni za prikaz.
  * nacin: orto  = izbirnik paketov (posljemo bundle_option + pairs)
  *        var   = variabilen izdelek z enim atributom (posljemo atribut)
@@ -473,8 +551,21 @@ function noriks_bf_sestava( $sku ) {
  *        ogled = prevec izbir za kartico -> samo povezava na izdelek
  * $fiksna > 0: ena cena za kos (stran enojnih majic) namesto odstotnega znizanja in kolicinskih stopenj.
  */
-function noriks_bf_kartica( $p, $fiksna = 0 ) {
+/**
+ * 22. 11. 2026 (Dejan): na nobeni Black Friday strani ni bokseric — ne samih bokseric
+ * ne paketov, v katerih so bokserice (majice + bokserice, darila z boksericami, LeakBox).
+ */
+function noriks_bf_je_bokserica( $p ) {
+    if ( ! $p ) { return false; }
+    $id = $p->get_id();
+    if ( noriks_bf_je_tipa( $id, array( 'bokserice', 'majice-bokserice-paketi' ) ) ) { return true; }
+    if ( preg_match( '/BOX|SHGIFTS/i', (string) $p->get_sku() ) ) { return true; }
+    return (bool) preg_match( '/bokser|boxer|boxerk|bokserk|μπόξερ/iu', (string) $p->get_name() );
+}
+
+function noriks_bf_kartica( $p, $fiksna = 0, $barva = '' ) {
     if ( ! $p || $p->get_status() !== 'publish' || ! $p->is_in_stock() ) { return null; }
+    if ( noriks_bf_je_bokserica( $p ) ) { return null; }   // 22. 11. 2026: bokseric na BF straneh ni
     $id = $p->get_id();
     $k  = array( 'p' => $p, 'nacin' => 'ogled', 'attrs' => array(), 'offer' => '', 'kos' => 1, 'paket' => '', 'ponudbe' => array(), 'vsebina' => false );
     $red = 0; $akc = 0; $orto = false; $enota = 0;
@@ -485,16 +576,18 @@ function noriks_bf_kartica( $p, $fiksna = 0 ) {
             $o    = reset( $ponudbe );
             $orto = true;
             $red  = (float) $o['regular'];
-            $akc  = noriks_bf_cena( (float) $o['total'] );
+            $akc  = $fiksna > 0 ? round( $fiksna * max( 1, (int) $o['qty'] ), wc_get_price_decimals() ) : noriks_bf_cena( (float) $o['total'] );
             $k['offer'] = (string) $o['id'];
             $k['kos']   = max( 1, (int) $o['qty'] );
             $k['paket'] = trim( (string) $o['title'] );
             foreach ( $ponudbe as $po ) {
                 $pr = (float) $po['regular']; $pa = (float) $po['total'];
                 if ( $pr <= 0 || $pa <= 0 || $pa >= $pr ) { continue; }
-                $k['ponudbe'][] = array( 'id' => (string) $po['id'], 'kos' => max( 1, (int) $po['qty'] ), 'paket' => trim( (string) $po['title'] ), 'red' => $pr, 'akc' => noriks_bf_cena( $pa ) );
+                $pk = max( 1, (int) $po['qty'] );
+                $k['ponudbe'][] = array( 'id' => (string) $po['id'], 'kos' => $pk, 'paket' => $fiksna > 0 ? '' : trim( (string) $po['title'] ), 'red' => $pr, 'akc' => $fiksna > 0 ? round( $fiksna * $pk, wc_get_price_decimals() ) : noriks_bf_cena( $pa ) );
             }
             $lastni = function_exists( 'gck_get_custom_attributes_in_order' ) ? gck_get_custom_attributes_in_order( $p ) : array();
+            if ( noriks_bf_brez_izbire( $id ) ) { $lastni = array(); } // 20.11.: kot stran izdelka - npr. NeckRelax/ErgoSit brez izbire velikosti
             if ( count( $lastni ) > 2 && count( $lastni ) <= 4 && ! has_term( 'orto-majica-darila', 'product_cat', $id ) ) {
                 // 3-4 izbire (npr. barva in velikost majice + bokseric): v vrstnem redu izdelka, izbira se v modalu
                 foreach ( $lastni as $lk => $la ) {
@@ -549,6 +642,30 @@ function noriks_bf_kartica( $p, $fiksna = 0 ) {
     }
 
     if ( $red <= 0 || $akc <= 0 || $akc >= $red ) { return null; }
+    if ( $orto && $fiksna > 0 ) { $k['paket'] = ''; }   // brez "2+1 GRATIS": cena je po kosih
+    // stran kombo (24. 11. 2026, Dejan): FIT kot majice 1-10 kosov — vse na paketu "1 kos", stevilo kosov doloci kosarica
+    if ( $orto && $fiksna > 0 && $barva !== '' ) {
+        $ena = null;
+        foreach ( gck_get_bundle_offers( $id ) as $po ) { if ( (int) $po['qty'] === 1 ) { $ena = $po; break; } }
+        if ( ! $ena ) { return null; }
+        $k['ponudbe'] = array();
+        for ( $n = 1; $n <= NORIKS_BF_KOMBO_NAJVEC; $n++ ) {
+            $k['ponudbe'][] = array( 'id' => (string) $ena['id'], 'kos' => $n, 'paket' => '', 'red' => (float) $ena['regular'] * $n, 'akc' => round( $fiksna * $n, wc_get_price_decimals() ) );
+        }
+        $k['offer'] = (string) $ena['id']; $k['kos'] = 1;
+        $red = (float) $ena['regular']; $akc = round( $fiksna, wc_get_price_decimals() );
+    }
+    // ena sama barva (stran kombo): barvni atribut zozimo na to barvo — izbirnik se skrije, barva se poslje sama
+    if ( $barva !== '' ) {
+        $najdeno = false;
+        foreach ( $k['attrs'] as $ai => $a ) {
+            foreach ( $a['v'] as $v ) {
+                if ( $v[0] === $barva ) { $k['attrs'][ $ai ]['v'] = array( $v ); $najdeno = true; break 2; }
+            }
+        }
+        if ( ! $najdeno ) { return null; }
+        $k['naslov'] = $p->get_name() . ' – ' . $barva;
+    }
     $k['red'] = $red; $k['akc'] = $akc;
     $k['pop'] = (int) round( ( 1 - $akc / $red ) * 100 );
     // Kolicine: pri izbirniku paketov prave ponudbe izdelka, sicer 1x-4x iste cene.
@@ -690,6 +807,57 @@ function noriks_bf_enojne() {
     return $ven;
 }
 
+/**
+ * Stran kombo (24. 11. 2026, Dejan): 3x KOMPSFIT (bela, siva, crna — modre KOMPSFIT ni) in
+ * 3 enojne majice (bela, siva, modra), vse po isti ceni za kos kot /black-friday-tees/.
+ * Barvo KOMPSFIT prepoznamo po vzorcu barve (noriks_bf_barva), sicer po vrstnem redu izdelka (crna, bela, siva).
+ */
+function noriks_bf_kombo() {
+    $ven = array();
+    if ( ! function_exists( 'wc_get_product_id_by_sku' ) ) { return $ven; }
+    $cena = noriks_bf_kos_cena();
+    $fid  = wc_get_product_id_by_sku( NORIKS_BF_KOMBO_FIT );
+    $fp   = $fid ? wc_get_product( $fid ) : null;
+    if ( $fp ) {
+        $vrednosti = array();
+        $k0 = noriks_bf_kartica( $fp, $cena );
+        if ( $k0 ) {
+            // barvni atribut = tisti z vec vrednostmi, ki niso velikosti (S, M, 2XL ...)
+            foreach ( $k0['attrs'] as $a ) {
+                $vv = array_map( function ( $v ) { return (string) $v[0]; }, $a['v'] );
+                $velikosti = array_filter( $vv, function ( $v ) { return preg_match( '/^(X{0,6}S|M|X{0,6}L|[2-6]XL)$/i', trim( $v ) ); } );
+                if ( count( $vv ) > 1 && ! $velikosti ) { $vrednosti = $vv; break; }
+            }
+        }
+        $po_hex = array();
+        foreach ( $vrednosti as $v ) { $h = strtolower( noriks_bf_barva( $v ) ); if ( $h !== '' && ! isset( $po_hex[ $h ] ) ) { $po_hex[ $h ] = $v; } }
+        foreach ( array( array( '#fff', 1, 'bela' ), array( '#706d78', 2, 'siva' ), array( '#000', 0, 'crna' ) ) as $par ) {
+            $barva = isset( $po_hex[ $par[0] ] ) ? $po_hex[ $par[0] ] : ( isset( $vrednosti[ $par[1] ] ) ? $vrednosti[ $par[1] ] : '' );
+            $k = $barva !== '' ? noriks_bf_kartica( $fp, $cena, $barva ) : null;
+            if ( $k ) {
+                // slika majice v tej barvi (24. 11. 2026, Marko/Higgsfield), iz teme: img/bf/kombo-fit-<barva>.jpg
+                $dat = '/img/bf/kombo-fit-' . $par[2] . '.jpg';
+                if ( file_exists( get_template_directory() . $dat ) ) { $k['slika'] = get_template_directory_uri() . $dat . '?v=' . filemtime( get_template_directory() . $dat ); }
+                $ven[] = $k;
+            }
+        }
+    }
+    // majice: najprej bela, siva, modra (kot FIT), nato 3 najbolj prodajane med ostalimi barvami — 6 majic, 2 vrsti po 3 (Dejan 25. 11. 2026)
+    $majice = array();
+    foreach ( array( 'WHITE', 'GRAY', 'DARKBLUE', 'BLACK', 'GREEN', 'BEIGE', 'BROWN' ) as $b ) {
+        $id = wc_get_product_id_by_sku( 'NORIKS-ONE-' . $b );
+        $p  = $id ? wc_get_product( $id ) : null;
+        if ( ! $p || ! $p->is_type( 'variable' ) ) { continue; }
+        $k = noriks_bf_kartica( $p, $cena );
+        if ( $k && $k['nacin'] === 'var' ) { $majice[ $b ] = $k; }
+    }
+    $prve = array_intersect_key( $majice, array_flip( array( 'WHITE', 'GRAY', 'DARKBLUE' ) ) );
+    $ostale = array_diff_key( $majice, $prve );
+    uasort( $ostale, function ( $a, $b ) { return $b['prodaja'] <=> $a['prodaja']; } );
+    foreach ( array_merge( array_values( $prve ), array_slice( array_values( $ostale ), 0, NORIKS_BF_KOMBO_MAJIC - count( $prve ) ) ) as $k ) { $ven[] = $k; }
+    return $ven;
+}
+
 /** Najbolj prodajani izdelki nasploh (novi + majice in bokserice skupaj). */
 function noriks_bf_top( $n = 9 ) {
     $vsi = array(); $videni = array();
@@ -709,7 +877,8 @@ function noriks_bf_top( $n = 9 ) {
     foreach ( $oblacila as $k ) {      // ze urejeno po prodaji padajoce
         $sku = (string) $k['p']->get_sku(); $id = $k['p']->get_id();
         if ( ! $majice && preg_match( '/-6-PACK/i', $sku ) && noriks_bf_je_tipa( $id, array( 'majice' ) ) ) { $majice = $k; }
-        if ( ! $bokserice && preg_match( '/PACK|BUNDLE/i', $sku ) && noriks_bf_je_tipa( $id, array( 'bokserice' ) ) && ! noriks_bf_je_tipa( $id, array( 'majice' ) ) ) { $bokserice = $k; }
+        // namesto paketa bokseric (22. 11. 2026): drugi najbolje prodajani paket majic
+        if ( $majice && ! $bokserice && $k !== $majice && preg_match( '/PACK|BUNDLE/i', $sku ) && noriks_bf_je_tipa( $id, array( 'majice' ) ) ) { $bokserice = $k; }
     }
     if ( $majice ) { $dodatni[] = $majice; }
     if ( $bokserice ) { $dodatni[] = $bokserice; }
@@ -872,3 +1041,36 @@ function noriks_bf_ensure_page() {
     }
 }
 add_action( 'init', 'noriks_bf_ensure_page' );
+
+/**
+ * Kode za popust, ki NE veljajo za vrstice, dodane z BF/CM strani (25. 11. 2026).
+ * Cena teh vrstic je ze znizana (set_price zgoraj), odstotna koda bi se obracunala se enkrat
+ * (majica 6,99 -> 3,50). Koda zato velja samo za izdelke, dodane s strani izdelka / iz trgovine.
+ * Seznam kod: noriks_bf_kode_brez_sestevanja(). Oznaka: nbf-koda 2026-11-25-a
+ */
+function noriks_bf_kode_brez_sestevanja() {
+    return array( 'bf50' );
+}
+function noriks_bf_je_koda_brez_sestevanja( $coupon ) {
+    return $coupon instanceof WC_Coupon && in_array( strtolower( (string) $coupon->get_code() ), noriks_bf_kode_brez_sestevanja(), true );
+}
+/**
+ * Ali za to vrstico kosarice koda NE velja: bozicne strani (christmas*, xmas*) — nobena koda (Dejan 3. 12. 2026);
+ * BF/CM strani — samo kode s seznama zgoraj. Ostali izdelki v isti kosarici popust dobijo kot obicajno.
+ */
+function noriks_bf_vrstica_brez_kode( $vrstica, $coupon ) {
+    if ( ! is_array( $vrstica ) || empty( $vrstica['_noriks_bf'] ) || ! $coupon instanceof WC_Coupon ) { return false; }
+    return 'christmas' === $vrstica['_noriks_bf'] || noriks_bf_je_koda_brez_sestevanja( $coupon );
+}
+/** Vrstica z BF/CM/bozicne strani za te kode ni veljaven izdelek (WooCommerce jo izpusti iz popusta). */
+add_filter( 'woocommerce_coupon_is_valid_for_product', 'noriks_bf_koda_ne_velja_za_vrstico', 10000, 4 );
+function noriks_bf_koda_ne_velja_za_vrstico( $valid, $product, $coupon, $values ) {
+    if ( $valid && noriks_bf_vrstica_brez_kode( $values, $coupon ) ) { return false; }
+    return $valid;
+}
+/** Varovalka: tudi ce bi vrstica prisla do izracuna, je popust te kode zanjo 0. */
+add_filter( 'woocommerce_coupon_get_discount_amount', 'noriks_bf_koda_brez_popusta', 10000, 5 );
+function noriks_bf_koda_brez_popusta( $discount, $discounting_amount, $cart_item, $single, $coupon ) {
+    if ( noriks_bf_vrstica_brez_kode( $cart_item, $coupon ) ) { return 0; }
+    return $discount;
+}
